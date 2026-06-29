@@ -1,0 +1,9 @@
+# Symfony
+symfony-wishlist/vendor/
+symfony-wishlist/var/
+symfony-wishlist/config/jwt/
+symfony-wishlist/.env.local
+
+# Angular
+angular-wishlist/node_modules/
+angular-wishlist/dist/
