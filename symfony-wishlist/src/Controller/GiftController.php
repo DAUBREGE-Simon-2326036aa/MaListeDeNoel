@@ -45,7 +45,10 @@ class GiftController extends AbstractController
         $em->persist($gift);
         $em->flush();
 
-        return $this->json($gift, 201, [], ['groups' => ['gift:read'], 'enable_max_depth' => true,]);
+        return $this->json($gift, 201, [], [
+            'groups' => ['gift:read'],
+            'enable_max_depth' => true,
+        ]);
     }
 
     #[Route('/{id}', name: 'gift_update', methods: ['PUT', 'PATCH'])]
@@ -76,7 +79,10 @@ class GiftController extends AbstractController
             $gift->setDescription($data['description']);
 
         $em->flush();
-        return $this->json($gift, 200, [], ['groups' => ['gift:read'], 'enable_max_depth' => true,]);
+        return $this->json($gift, 200, [], [
+            'groups' => ['gift:read'],
+            'enable_max_depth' => true,
+        ]);
     }
 
     #[Route('/{id}', name: 'gift_delete', methods: ['DELETE'])]
