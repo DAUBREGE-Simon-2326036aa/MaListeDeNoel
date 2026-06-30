@@ -1,0 +1,76 @@
+<app-navbar />
+
+<div class="container" *ngIf="wishlist()">
+  <div class="page-header">
+    <h1>{{ wishlist()!.name }}</h1>
+    <div class="header-actions">
+      <button class="btn-share" (click)="copyShareLink()"><i class="ti ti-share"></i> Partager</button>
+      <button class="btn-primary" (click)="openGiftForm()"><i class="ti ti-plus"></i> Ajouter un cadeau</button>
+    </div>
+  </div>
+
+  <!-- Formulaire cadeau -->
+  <div class="gift-form-card" *ngIf="showGiftForm">
+    <h3>{{ editingGift ? 'Modifier le cadeau' : 'Nouveau cadeau' }}</h3>
+    <div class="form-group">
+      <label>Nom *</label>
+      <input type="text" [(ngModel)]="giftForm.name" placeholder="Ex: Nintendo Switch" />
+    </div>
+    <div class="form-group">
+      <label>Lien vers le produit</label>
+      <input type="url" [(ngModel)]="giftForm.url" placeholder="https://..." />
+    </div>
+    <div class="form-group">
+      <label>URL de l'image</label>
+      <input type="url" [(ngModel)]="giftForm.imageUrl" placeholder="https://..." />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Prix (€)</label>
+        <input type="number" [(ngModel)]="giftForm.price" placeholder="29.99" />
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <input type="text" [(ngModel)]="giftForm.description" placeholder="Optionnel..." />
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-secondary" (click)="showGiftForm = false"><i class="ti ti-x"></i> Annuler</button>
+      <button class="btn-primary" (click)="saveGift()" [disabled]="loading">
+        <i class="ti ti-check"></i>
+        {{ loading ? 'Sauvegarde...' : 'Sauvegarder' }}
+      </button>
+    </div>
+
+    <!-- Preview image -->
+    <div class="image-preview" *ngIf="giftForm.imageUrl">
+      <img [src]="giftForm.imageUrl" alt="Preview" />
+    </div>
+  </div>
+
+  <!-- Liste des cadeaux -->
+  <div class="empty" *ngIf="wishlist()!.gifts.length === 0">
+    <i class="ti ti-gift"></i>
+    <p>Aucun cadeau dans cette liste. Ajoutez-en un !</p>
+  </div>
+
+  <div class="gifts-grid">
+    <div class="gift-card" *ngFor="let gift of wishlist()!.gifts">
+      <div class="gift-image" *ngIf="gift.imageUrl">
+        <img [src]="gift.imageUrl" [alt]="gift.name" />
+      </div>
+      <div class="gift-info">
+        <h3>{{ gift.name }}</h3>
+        <p class="gift-price" *ngIf="gift.price">{{ gift.price | currency:'EUR' }}</p>
+        <p class="gift-description" *ngIf="gift.description">{{ gift.description }}</p>
+        <a class="gift-link" *ngIf="gift.url" [href]="gift.url" target="_blank"><i class="ti ti-external-link"></i> Voir le produit</a>
+      </div>
+      <div class="gift-actions">
+        <button class="btn-secondary" (click)="openGiftForm(gift)"><i class="ti ti-edit"></i> Modifier</button>
+        <button class="btn-danger" (click)="deleteGift(gift.id)"><i class="ti ti-trash"></i> Supprimer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer />

@@ -1,0 +1,9 @@
+<nav class="navbar">
+  <div class="navbar-brand">
+    <a routerLink="/dashboard"><i class="ti ti-christmas-tree"></i> Wishlist Noël</a>
+  </div>
+  <div class="navbar-menu" *ngIf="currentUser$ | async as user">
+    <span>Bonjour, {{ user.firstName }} !</span>
+    <button (click)="logout()"><i class="ti ti-logout"></i> Se déconnecter</button>
+  </div>
+</nav>

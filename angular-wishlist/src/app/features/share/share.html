@@ -1,0 +1,33 @@
+<div class="container">
+  <div class="share-header">
+    <h1><i class="ti ti-christmas-tree"></i> Wishlist Noël</h1>
+  </div>
+
+  <div class="error" *ngIf="error()">{{ error() }}</div>
+
+  <div *ngIf="wishlist()">
+    <h2>Liste de {{ wishlist()!.name }}</h2>
+    <p class="share-subtitle">Voici ce que vous pouvez offrir !</p>
+
+    <div class="empty" *ngIf="wishlist()!.gifts.length === 0">
+      <i class="ti ti-gift"></i>
+      <p>Cette liste est encore vide.</p>
+    </div>
+
+    <div class="gifts-grid">
+      <div class="gift-card" *ngFor="let gift of wishlist()!.gifts">
+        <div class="gift-image" *ngIf="gift.imageUrl">
+          <img [src]="gift.imageUrl" [alt]="gift.name" />
+        </div>
+        <div class="gift-info">
+          <h3>{{ gift.name }}</h3>
+          <p class="gift-price" *ngIf="gift.price">{{ gift.price | currency:'EUR' }}</p>
+          <p class="gift-description" *ngIf="gift.description">{{ gift.description }}</p>
+          <a class="gift-link" *ngIf="gift.url" [href]="gift.url" target="_blank"><i class="ti ti-external-link"></i> Voir le produit</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer />

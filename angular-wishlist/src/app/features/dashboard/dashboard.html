@@ -1,0 +1,45 @@
+<app-navbar />
+
+<div class="container">
+  <div class="page-header">
+    <h1>Mes listes de cadeaux</h1>
+    <button class="btn-primary" (click)="showForm = !showForm">
+      <i class="ti" [class.ti-x]="showForm" [class.ti-plus]="!showForm"></i>
+      {{ showForm ? 'Annuler' : 'Nouvelle liste' }}
+    </button>
+  </div>
+
+  <div class="create-form" *ngIf="showForm">
+    <input
+      type="text"
+      [(ngModel)]="newWishlistName"
+      placeholder="Ex: Ma liste de Noël 2024"
+      (keyup.enter)="create()"
+    />
+    <button class="btn-primary" (click)="create()" [disabled]="loading">
+      <i class="ti ti-check"></i>
+      {{ loading ? 'Création...' : 'Créer' }}
+    </button>
+  </div>
+
+  <div class="empty" *ngIf="wishlists().length === 0">
+    <i class="ti ti-gift"></i>
+    <p>Vous n'avez pas encore de liste. Créez-en une !</p>
+  </div>
+
+  <div class="wishlists-grid">
+    <div class="wishlist-card" *ngFor="let wishlist of wishlists()">
+      <div class="wishlist-card-header">
+        <h2>{{ wishlist.name }}</h2>
+        <span class="gift-count"><i class="ti ti-gift" style="font-size: 0.85rem;"></i> {{ wishlist.gifts.length || 0 }} cadeau(x)</span>
+      </div>
+      <div class="wishlist-card-actions">
+        <button class="btn-secondary" [routerLink]="['/wishlists', wishlist.id]"><i class="ti ti-eye"></i> Voir</button>
+        <button class="btn-share" (click)="copyShareLink(wishlist.shareToken)"><i class="ti ti-share"></i> Partager</button>
+        <button class="btn-danger" (click)="delete(wishlist.id)"><i class="ti ti-trash"></i> Supprimer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer />

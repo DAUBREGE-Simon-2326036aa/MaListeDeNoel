@@ -1,0 +1,37 @@
+<div class="auth-container">
+  <div class="auth-stars" id="authStars"></div>
+  <div class="auth-moon"></div>
+<div class="auth-trees">
+  <div class="auth-tree"></div>
+  <div class="auth-tree"></div>
+  <div class="auth-tree"></div>
+  <div class="auth-tree"></div>
+  <div class="auth-tree"></div>
+  <div class="auth-tree"></div>
+  <div class="auth-tree"></div>
+</div>
+  <div class="auth-card">
+    <h1><i class="ti ti-christmas-tree"></i> Wishlist Noël</h1>
+    <h2>Connexion</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="jean@exemple.fr" />
+      </div>
+
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <input type="password" formControlName="password" placeholder="••••••" />
+      </div>
+
+      <p class="error" *ngIf="error">{{ error }}</p>
+
+      <button type="submit" [disabled]="loading || form.invalid">
+        {{ loading ? 'Connexion...' : 'Se connecter' }}
+      </button>
+    </form>
+
+    <p class="auth-link">Pas encore de compte ? <a routerLink="/register">S'inscrire</a></p>
+  </div>
+</div>
