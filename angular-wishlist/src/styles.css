@@ -187,10 +187,12 @@ h1, h2, h3 {
 .footer-content {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 1.5rem 1.25rem 1.25rem;
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  gap: 2rem;
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
 }
 
 .footer-brand {
@@ -219,18 +221,25 @@ h1, h2, h3 {
   max-width: 280px;
 }
 
+.footer-col {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
 .footer-col h4 {
   font-size: 0.85rem;
   font-weight: 600;
-  margin-bottom: 0.85rem;
   color: var(--gold);
+  white-space: nowrap;
 }
 
 .footer-col ul {
   list-style: none;
   display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
 }
 
 .footer-col a {
@@ -278,8 +287,14 @@ h1, h2, h3 {
 
 @media (max-width: 700px) {
   .footer-content {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .footer-col {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
   }
   .footer-bottom {
     flex-direction: column;
@@ -810,6 +825,38 @@ h1, h2, h3 {
   color: var(--text-light);
   margin-bottom: 2.2rem;
   font-size: 1.05rem;
+}
+
+/* ===== LEGAL PAGES ===== */
+.legal-page {
+  max-width: 780px;
+  padding-bottom: 3rem;
+}
+
+.legal-section {
+  margin-bottom: 1.75rem;
+}
+
+.legal-section h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.legal-section p {
+  color: var(--text-light);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.legal-section a {
+  color: var(--green);
+  text-decoration: none;
+}
+
+.legal-section a:hover {
+  text-decoration: underline;
 }
 
 /* ===== RESPONSIVE ===== */
