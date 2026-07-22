@@ -25,7 +25,8 @@ COPY docker/Caddyfile /etc/caddy/Caddyfile
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh \
     && mkdir -p var config/jwt \
-    && chown -R www-data:www-data var config/jwt
+    && chown -R www-data:www-data var config/jwt \
+    && setcap -r "$(which frankenphp)"
 
 ENTRYPOINT ["entrypoint.sh"]
 CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
